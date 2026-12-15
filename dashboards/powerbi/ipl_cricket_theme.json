@@ -1,0 +1,60 @@
+{
+  "name": "IPL Cricket Analytics Theme",
+  "dataColors": [
+    "#0E5A3E",
+    "#1B365D",
+    "#D9A441",
+    "#B83A3A",
+    "#1F7A8C",
+    "#486581",
+    "#6B4E71",
+    "#2E8B57"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#0E5A3E",
+  "good": "#0E5A3E",
+  "neutral": "#D9A441",
+  "bad": "#B83A3A",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#0F172A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 26,
+      "color": "#0E5A3E"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#475569"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 8
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    }
+  }
+}

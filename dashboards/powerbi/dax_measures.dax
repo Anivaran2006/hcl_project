@@ -1,0 +1,183 @@
+// =============================================================================
+// Project No. 21: IPL Cricket Player Performance Dashboard
+// File: dashboards/powerbi/dax_measures.dax
+// Description: Verified DAX measures for Pages 1-4 (Overview, Batting,
+//              Bowling, and Interactive Player Comparison).
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// PAGE 1: IPL OVERVIEW KPIs
+// -----------------------------------------------------------------------------
+Total Matches = DISTINCTCOUNT(dim_matches[match_id])
+
+Total Seasons = DISTINCTCOUNT(dim_matches[season_year])
+
+Total Runs Scored = SUM(dim_seasons[total_runs])
+
+Total Wickets Fallen = SUM(dim_seasons[total_wickets])
+
+Total Sixes Hit = SUM(dim_seasons[sixes])
+
+Total Fours Hit = SUM(dim_seasons[fours])
+
+League Run Rate =
+DIVIDE(
+    SUM(dim_seasons[total_runs]),
+    DIVIDE(SUM(dim_seasons[legal_balls]), 6),
+    BLANK()
+)
+
+Boundary Run Share % =
+DIVIDE(
+    (SUM(dim_seasons[fours]) * 4 + SUM(dim_seasons[sixes]) * 6) * 100.0,
+    SUM(dim_seasons[total_runs]),
+    BLANK()
+)
+
+// -----------------------------------------------------------------------------
+// PAGE 2: BATTING ANALYSIS MEASURES (From fact_batting_innings)
+// -----------------------------------------------------------------------------
+Bat Matches =
+VAR PlayerIDs = VALUES(fact_batting_innings[player_id])
+RETURN
+CALCULATE(
+    DISTINCTCOUNT(fact_match_players[match_id]),
+    TREATAS(PlayerIDs, fact_match_players[player_id])
+)
+
+Bat Innings = COUNTROWS(fact_batting_innings)
+
+Bat Dismissals = SUM(fact_batting_innings[is_out])
+
+Bat Not Outs = [Bat Innings] - [Bat Dismissals]
+
+Bat Runs = SUM(fact_batting_innings[runs])
+
+Bat Balls Faced = SUM(fact_batting_innings[balls_faced])
+
+Bat Average =
+DIVIDE([Bat Runs], [Bat Dismissals], BLANK())
+
+Bat Strike Rate =
+DIVIDE([Bat Runs] * 100.0, [Bat Balls Faced], BLANK())
+
+Bat Highest Score = MAX(fact_batting_innings[runs])
+
+Bat Centuries =
+CALCULATE(COUNTROWS(fact_batting_innings), fact_batting_innings[runs] >= 100)
+
+Bat Half Centuries =
+CALCULATE(
+    COUNTROWS(fact_batting_innings),
+    fact_batting_innings[runs] >= 50 && fact_batting_innings[runs] < 100
+)
+
+Bat Fours = SUM(fact_batting_innings[fours])
+
+Bat Sixes = SUM(fact_batting_innings[sixes])
+
+Bat Boundary % =
+DIVIDE(([Bat Fours] * 4 + [Bat Sixes] * 6) * 100.0, [Bat Runs], BLANK())
+
+Bat Runs Rank =
+IF(
+    HASONEVALUE(dim_players[player_name]),
+    RANKX(ALLSELECTED(dim_players[player_name]), [Bat Runs], , DESC, SKIP),
+    BLANK()
+)
+
+// -----------------------------------------------------------------------------
+// PAGE 3: BOWLING ANALYSIS MEASURES (From fact_bowling_innings)
+// -----------------------------------------------------------------------------
+Bowl Innings = COUNTROWS(fact_bowling_innings)
+
+Bowl Legal Balls = SUM(fact_bowling_innings[legal_balls])
+
+Bowl Overs Display =
+VAR Balls = [Bowl Legal Balls]
+VAR CompletedOvers = QUOTIENT(Balls, 6)
+VAR RemBalls = MOD(Balls, 6)
+RETURN
+IF(ISBLANK(Balls), BLANK(), CompletedOvers & "." & RemBalls)
+
+Bowl Runs Conceded = SUM(fact_bowling_innings[runs_conceded])
+
+Bowl Wickets = SUM(fact_bowling_innings[wickets])
+
+Bowl Maidens = SUM(fact_bowling_innings[maidens])
+
+Bowl Average =
+DIVIDE([Bowl Runs Conceded], [Bowl Wickets], BLANK())
+
+Bowl Economy =
+DIVIDE([Bowl Runs Conceded], DIVIDE([Bowl Legal Balls], 6.0), BLANK())
+
+Bowl Strike Rate =
+DIVIDE([Bowl Legal Balls], [Bowl Wickets], BLANK())
+
+Bowl 4W Hauls =
+CALCULATE(COUNTROWS(fact_bowling_innings), fact_bowling_innings[wickets] = 4)
+
+Bowl 5W Hauls =
+CALCULATE(COUNTROWS(fact_bowling_innings), fact_bowling_innings[wickets] >= 5)
+
+Bowl Best Figures =
+VAR TopSpell =
+    TOPN(
+        1,
+        fact_bowling_innings,
+        fact_bowling_innings[wickets], DESC,
+        fact_bowling_innings[runs_conceded], ASC
+    )
+RETURN
+IF(
+    ISEMPTY(TopSpell),
+    BLANK(),
+    MAXX(TopSpell, fact_bowling_innings[wickets] & "/" & fact_bowling_innings[runs_conceded])
+)
+
+Bowl Wickets Rank =
+IF(
+    HASONEVALUE(dim_players[player_name]),
+    RANKX(ALLSELECTED(dim_players[player_name]), [Bowl Wickets], , DESC, SKIP),
+    BLANK()
+)
+
+// -----------------------------------------------------------------------------
+// PAGE 4: PLAYER COMPARISON MEASURES (Disconnected Slicer Tables: Player_A / Player_B)
+// Note: Create disconnected tables Player_A = DISTINCT(dim_players[player_name])
+//       and Player_B = DISTINCT(dim_players[player_name]) in Power BI Desktop.
+// -----------------------------------------------------------------------------
+Selected Player A = SELECTEDVALUE('Player_A'[player_name], "V Kohli")
+
+Selected Player B = SELECTEDVALUE('Player_B'[player_name], "RG Sharma")
+
+Player A Runs =
+CALCULATE([Bat Runs], TREATAS(VALUES('Player_A'[player_name]), dim_players[player_name]))
+
+Player B Runs =
+CALCULATE([Bat Runs], TREATAS(VALUES('Player_B'[player_name]), dim_players[player_name]))
+
+Player A Bat Avg =
+CALCULATE([Bat Average], TREATAS(VALUES('Player_A'[player_name]), dim_players[player_name]))
+
+Player B Bat Avg =
+CALCULATE([Bat Average], TREATAS(VALUES('Player_B'[player_name]), dim_players[player_name]))
+
+Player A Bat SR =
+CALCULATE([Bat Strike Rate], TREATAS(VALUES('Player_A'[player_name]), dim_players[player_name]))
+
+Player B Bat SR =
+CALCULATE([Bat Strike Rate], TREATAS(VALUES('Player_B'[player_name]), dim_players[player_name]))
+
+Player A Wickets =
+CALCULATE([Bowl Wickets], TREATAS(VALUES('Player_A'[player_name]), dim_players[player_name]))
+
+Player B Wickets =
+CALCULATE([Bowl Wickets], TREATAS(VALUES('Player_B'[player_name]), dim_players[player_name]))
+
+Player A Economy =
+CALCULATE([Bowl Economy], TREATAS(VALUES('Player_A'[player_name]), dim_players[player_name]))
+
+Player B Economy =
+CALCULATE([Bowl Economy], TREATAS(VALUES('Player_B'[player_name]), dim_players[player_name]))

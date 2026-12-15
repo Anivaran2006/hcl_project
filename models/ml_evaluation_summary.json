@@ -1,0 +1,322 @@
+{
+  "batting_clustering": {
+    "k_values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "inertias": [
+      946.6524798384326,
+      777.3482644129805,
+      687.0175190712214,
+      603.9608985345815,
+      537.6307861020872,
+      487.26492690701485
+    ],
+    "silhouette_scores": [
+      0.2556759209028551,
+      0.23492673934178737,
+      0.19966950611080697,
+      0.21189621505990855,
+      0.2242241099625382,
+      0.22821651572478643
+    ],
+    "davies_bouldin_scores": [
+      1.4870121355100987,
+      1.3502393820500533,
+      1.4516186089629608,
+      1.3376918863618978,
+      1.2291358127605005,
+      1.235582498153674
+    ],
+    "calinski_harabasz_scores": [
+      67.34001922273185,
+      60.598717582512904,
+      53.39253900292499,
+      51.48803447606518,
+      50.43204101856774,
+      49.178190025973414
+    ],
+    "selected_k": 3,
+    "selected_silhouette": 0.23492673934178737,
+    "gmm_ari_at_k": 0.48842364069007965,
+    "pca_explained_variance_ratio": [
+      0.40184850012022966,
+      0.2844936552362213
+    ]
+  },
+  "bowling_clustering": {
+    "k_values": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "inertias": [
+      1075.7326507052137,
+      903.5934092114692,
+      758.9177731498305,
+      691.9797457359339,
+      632.7052074135547,
+      593.0791707124089
+    ],
+    "silhouette_scores": [
+      0.25911701296126133,
+      0.24733373848145254,
+      0.24250068664217708,
+      0.22211610474506674,
+      0.2123125226803391,
+      0.21353296950873418
+    ],
+    "davies_bouldin_scores": [
+      1.5442462583480407,
+      1.425685812366395,
+      1.397817626577627,
+      1.4006860637818783,
+      1.4059417485710866,
+      1.392519023060704
+    ],
+    "calinski_harabasz_scores": [
+      74.52069178291443,
+      63.76637795698446,
+      63.39591350159304,
+      56.82541029527914,
+      53.27910721141867,
+      49.3818296650606
+    ],
+    "selected_k": 3,
+    "selected_silhouette": 0.24733373848145254,
+    "gmm_ari_at_k": 0.7133529167161953,
+    "pca_explained_variance_ratio": [
+      0.3793702692386762,
+      0.2050313286444013
+    ]
+  },
+  "batting_cluster_centroids": [
+    {
+      "cluster_id": 0,
+      "cluster_label": "Aggressive Powerplay Openers",
+      "batting_average": 28.06,
+      "strike_rate": 135.17,
+      "boundary_pct": 65.44,
+      "dot_ball_pct": 40.79,
+      "consistency_index": 0.52,
+      "pp_ball_share_pct": 52.77,
+      "death_ball_share_pct": 7.41,
+      "runs": 2062.65,
+      "player_count": 62
+    },
+    {
+      "cluster_id": 1,
+      "cluster_label": "Middle & Death Finishers / All-Rounders",
+      "batting_average": 22.49,
+      "strike_rate": 128.43,
+      "boundary_pct": 55.88,
+      "dot_ball_pct": 36.67,
+      "consistency_index": 0.5,
+      "pp_ball_share_pct": 11.28,
+      "death_ball_share_pct": 39.44,
+      "runs": 1151.76,
+      "player_count": 75
+    },
+    {
+      "cluster_id": 2,
+      "cluster_label": "Elite Run-Machines & High-Consistency Anchors",
+      "batting_average": 35.42,
+      "strike_rate": 148.27,
+      "boundary_pct": 62.5,
+      "dot_ball_pct": 32.92,
+      "consistency_index": 0.55,
+      "pp_ball_share_pct": 24.76,
+      "death_ball_share_pct": 23.35,
+      "runs": 2614.08,
+      "player_count": 48
+    }
+  ],
+  "bowling_cluster_centroids": [
+    {
+      "cluster_id": 0,
+      "cluster_label": "High-Variance / Part-Time Options",
+      "bowling_average": 42.81,
+      "economy_rate": 8.73,
+      "bowling_strike_rate": 29.84,
+      "dot_ball_pct": 34.15,
+      "economy_consistency_index": 0.73,
+      "pp_bowl_share_pct": 27.52,
+      "death_bowl_share_pct": 17.07,
+      "wickets": 20.86,
+      "player_count": 36
+    },
+    {
+      "cluster_id": 1,
+      "cluster_label": "Strike Death & Impact Bowlers",
+      "bowling_average": 28.41,
+      "economy_rate": 8.67,
+      "bowling_strike_rate": 19.69,
+      "dot_ball_pct": 39.76,
+      "economy_consistency_index": 0.75,
+      "pp_bowl_share_pct": 43.62,
+      "death_bowl_share_pct": 29.37,
+      "wickets": 64.01,
+      "player_count": 108
+    },
+    {
+      "cluster_id": 2,
+      "cluster_label": "Economical Restrictors & Spinners",
+      "bowling_average": 28.79,
+      "economy_rate": 7.9,
+      "bowling_strike_rate": 21.98,
+      "dot_ball_pct": 34.67,
+      "economy_consistency_index": 0.73,
+      "pp_bowl_share_pct": 14.0,
+      "death_bowl_share_pct": 14.12,
+      "wickets": 63.89,
+      "player_count": 65
+    }
+  ],
+  "era_and_season_trends": {
+    "run_rate_slope_per_year": 0.0958,
+    "run_rate_r_squared": 0.6672,
+    "run_rate_p_value": 1.9761109899045904e-05,
+    "sixes_per_match_slope": 0.4936,
+    "sixes_per_match_r_squared": 0.7801,
+    "pre_impact_era_mean_rr": 8.159,
+    "impact_era_mean_rr": 9.515,
+    "welch_t_stat": 6.5346,
+    "welch_p_value": 0.0020116308504598912,
+    "mann_whitney_p_value": 0.001575595213699015
+  },
+  "next_season_sr_forecast": {
+    "split_sizes": {
+      "train": 565,
+      "validation": 97,
+      "test": 102
+    },
+    "selected_ridge_alpha": 1.0,
+    "validation_metrics": {
+      "persistence_baseline": {
+        "mae": 15.063,
+        "rmse": 20.411,
+        "r2": -0.3435
+      },
+      "ridge_regression": {
+        "mae": 16.836,
+        "rmse": 21.232,
+        "r2": -0.4537
+      },
+      "random_forest": {
+        "mae": 17.038,
+        "rmse": 21.468,
+        "r2": -0.4862
+      }
+    },
+    "test_metrics": {
+      "persistence_baseline": {
+        "mae": 17.731,
+        "rmse": 22.314,
+        "r2": -0.1872
+      },
+      "ridge_regression": {
+        "mae": 21.038,
+        "rmse": 26.107,
+        "r2": -0.6251
+      },
+      "random_forest": {
+        "mae": 21.377,
+        "rmse": 26.562,
+        "r2": -0.6822
+      }
+    },
+    "test_mae_95_ci": {
+      "persistence_baseline": [
+        15.345,
+        20.277
+      ],
+      "ridge_regression": [
+        17.886,
+        23.935
+      ]
+    }
+  },
+  "similarity_examples": {
+    "V_Kohli_top5": [
+      {
+        "player_name": "SS Iyer",
+        "cluster_label": "Elite Run-Machines & High-Consistency Anchors",
+        "cosine_similarity": 0.9665,
+        "batting_average": 35.84,
+        "strike_rate": 136.73
+      },
+      {
+        "player_name": "KL Rahul",
+        "cluster_label": "Elite Run-Machines & High-Consistency Anchors",
+        "cosine_similarity": 0.9642,
+        "batting_average": 46.15,
+        "strike_rate": 139.15
+      },
+      {
+        "player_name": "Shubman Gill",
+        "cluster_label": "Elite Run-Machines & High-Consistency Anchors",
+        "cosine_similarity": 0.9445,
+        "batting_average": 40.33,
+        "strike_rate": 142.09
+      },
+      {
+        "player_name": "B Sai Sudharsan",
+        "cluster_label": "Elite Run-Machines & High-Consistency Anchors",
+        "cosine_similarity": 0.93,
+        "batting_average": 48.37,
+        "strike_rate": 149.17
+      },
+      {
+        "player_name": "SK Raina",
+        "cluster_label": "Elite Run-Machines & High-Consistency Anchors",
+        "cosine_similarity": 0.9166,
+        "batting_average": 32.52,
+        "strike_rate": 136.73
+      }
+    ],
+    "JJ_Bumrah_top5": [
+      {
+        "player_name": "SL Malinga",
+        "cluster_label": "Strike Death & Impact Bowlers",
+        "cosine_similarity": 0.9774,
+        "bowling_average": 19.8,
+        "economy_rate": 7.14
+      },
+      {
+        "player_name": "DE Bollinger",
+        "cluster_label": "Strike Death & Impact Bowlers",
+        "cosine_similarity": 0.9121,
+        "bowling_average": 18.73,
+        "economy_rate": 7.22
+      },
+      {
+        "player_name": "CH Morris",
+        "cluster_label": "Strike Death & Impact Bowlers",
+        "cosine_similarity": 0.8691,
+        "bowling_average": 24.16,
+        "economy_rate": 8.01
+      },
+      {
+        "player_name": "NM Coulter-Nile",
+        "cluster_label": "Strike Death & Impact Bowlers",
+        "cosine_similarity": 0.8583,
+        "bowling_average": 22.92,
+        "economy_rate": 7.7
+      },
+      {
+        "player_name": "B Kumar",
+        "cluster_label": "Strike Death & Impact Bowlers",
+        "cosine_similarity": 0.8565,
+        "bowling_average": 26.16,
+        "economy_rate": 7.71
+      }
+    ]
+  }
+}
