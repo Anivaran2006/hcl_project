@@ -4,7 +4,10 @@
 
 - **Name:** Anivaran Dubey
 - **Roll No.:** `2500321530027`
+- **Programme:** B.Tech CSE (AI & ML)
+- **College:** ABES Engineering College, Ghaziabad
 - **GitHub Repository:** [https://github.com/Anivaran2006/hcl_project.git](https://github.com/Anivaran2006/hcl_project.git)
+- **Demo Video (Google Drive):** [https://drive.google.com/file/d/1JFg9BUNl3x-l2KDhJb5DO06L4NjIPfNm/view](https://drive.google.com/file/d/1JFg9BUNl3x-l2KDhJb5DO06L4NjIPfNm/view)
 
 ## 1. Problem Statement
 Franchise analysts, coaches, selectors, and cricket enthusiasts evaluate Indian Premier League (IPL) player performance across 19 seasons (`2008–2026`, `1,243` matches, `295,732` deliveries). Raw ball-by-ball archives contain structural challenges that distort naive leaderboards:

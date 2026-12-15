@@ -4,8 +4,11 @@
 
 - **Name:** Anivaran Dubey
 - **Roll No.:** `2500321530027`
+- **Programme:** B.Tech CSE (AI & ML)
+- **College:** ABES Engineering College, Ghaziabad
 - **Project:** HCL Training Project (Project No. 21 – IPL Cricket Player Performance Dashboard)
 - **GitHub Repository:** [https://github.com/Anivaran2006/hcl_project.git](https://github.com/Anivaran2006/hcl_project.git)
+- **Demo Video (Google Drive):** [https://drive.google.com/file/d/1JFg9BUNl3x-l2KDhJb5DO06L4NjIPfNm/view](https://drive.google.com/file/d/1JFg9BUNl3x-l2KDhJb5DO06L4NjIPfNm/view)
 
 An industry-grade data engineering, statistical analytics, machine learning, Oracle SQL, and Business Intelligence platform analyzing **19 IPL seasons (`2008–2026`)**, **`1,243` ball-by-ball matches**, **`295,732` deliveries**, and **`809` canonical players** sourced from the official [Cricsheet](https://cricsheet.org/) IPL archive.
 
@@ -42,6 +45,7 @@ hcl_project/
 │   ├── features.py           # Consistency index, match-phase splits & Empirical Bayes shrinkage
 │   ├── ml_analysis.py        # K-Means + GMM + PCA, cosine similarity & chronological benchmark
 │   ├── visualizations.py     # 12 publication-grade Matplotlib/Seaborn analytical charts
+│   ├── screenshots.py        # Execution, SQL parity, ML & Power BI blueprint screenshots
 │   ├── powerbi_export.py     # Star-schema CSV exporter for Power BI
 │   ├── report_generator.py   # ReportLab executive PDF compiler
 │   ├── demo_video_generator.py # 60s HD MP4 demonstration video renderer (Pillow + FFmpeg)
@@ -60,7 +64,7 @@ hcl_project/
 │   ├── dax_measures.dax                   # Complete DAX library for Pages 1-4
 │   └── POWERBI_BUILD_GUIDE.md             # 4-page layout & relationship blueprint
 ├── models/                   # Saved joblib K-Means/PCA pipelines & ml_evaluation_summary.json
-├── visualizations/           # 12 high-DPI PNG charts
+├── visualizations/           # 12 high-DPI charts, ER diagram & 4 verification screenshots
 ├── reports/
 │   ├── IPL_Player_Performance_Report.pdf  # Compiled 7-page executive PDF report
 │   ├── IPL_Project_Demo_60s.mp4           # 60-second HD demonstration video (1280x720@30fps)

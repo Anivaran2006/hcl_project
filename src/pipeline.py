@@ -28,6 +28,7 @@ from src.ml_analysis import (
 )
 from src.powerbi_export import export_powerbi_tables
 from src.report_generator import generate_pdf_report
+from src.screenshots import generate_all_screenshots
 from src.visualizations import generate_all_visualizations
 
 
@@ -70,6 +71,7 @@ def run_full_pipeline() -> dict:
         forecast_res=forecast_res,
         out_dir=VISUALIZATIONS_DIR,
     )
+    generate_all_screenshots(run_live_tests=False)
     pdf_path = generate_pdf_report(
         quality=tables.quality_report,
         season_overview=season_overview,

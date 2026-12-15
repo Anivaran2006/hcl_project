@@ -97,8 +97,8 @@ def _apply_chrome(img: Image.Image, scene_tag: str, global_t: float) -> Image.Im
     draw.line((0, HEIGHT - 44, WIDTH, HEIGHT - 44), fill=BORDER, width=1)
     draw.text(
         (28, HEIGHT - 33),
-        "Anivaran Dubey  |  Roll No: 2500321530027  |  github.com/Anivaran2006/hcl_project.git",
-        font=_font(FONT_SEMI, 14),
+        "Anivaran Dubey | 2500321530027 | B.Tech CSE (AI & ML) | ABES Engineering College, Ghaziabad",
+        font=_font(FONT_SEMI, 13.5),
         fill=MUTED,
     )
     elapsed_sec = int(min(60, math.floor(global_t * DURATION_SEC)))
@@ -127,9 +127,10 @@ def _render_scene_1(local_t: float, quality: dict) -> Image.Image:
     draw.text((74, 152), "IPL Cricket Player Performance", font=_font(FONT_BOLD, 44), fill=WHITE)
     draw.text((74, 206), "Analytics & Machine Learning System", font=_font(FONT_BOLD, 44), fill=(209, 250, 229))
 
-    draw.line((74, 274, WIDTH - 74, 274), fill=(52, 211, 153), width=2)
-    draw.text((74, 290), "Anivaran Dubey   |   Roll No: 2500321530027", font=_font(FONT_BOLD, 21), fill=WHITE)
-    draw.text((74, 324), "Repository: https://github.com/Anivaran2006/hcl_project.git", font=_font(FONT_MONO, 17), fill=(254, 243, 199))
+    draw.line((74, 266, WIDTH - 74, 266), fill=(52, 211, 153), width=2)
+    draw.text((74, 280), "Anivaran Dubey  |  Roll No: 2500321530027  |  B.Tech CSE (AI & ML)", font=_font(FONT_BOLD, 19), fill=WHITE)
+    draw.text((74, 308), "ABES Engineering College, Ghaziabad  |  HCL Training Project", font=_font(FONT_SEMI, 17), fill=(209, 250, 229))
+    draw.text((74, 336), "GitHub: https://github.com/Anivaran2006/hcl_project.git", font=_font(FONT_MONO, 15.5), fill=(254, 243, 199))
 
     # Animated KPI Count-up Cards
     p = _ease_out(min(1.0, local_t * 1.45))
@@ -328,16 +329,18 @@ def _render_scene_6(local_t: float) -> Image.Image:
             draw.text((738, 466 + i * 33), f"- {line}", font=_font(FONT_REG, 14.5), fill=INK)
     else:
         # Final 3.5s Closing Attribution Card
-        _draw_rounded_card(draw, (120, 120, WIDTH - 120, 610), fill=INDIGO, outline=INDIGO, radius=22, width=0)
-        draw.rounded_rectangle((170, 158, 520, 194), radius=14, fill=GOLD)
-        draw.text((186, 165), "HCL TRAINING PROJECT  |  PROJECT NO. 21", font=_font(FONT_BOLD, 15), fill=INK)
-        draw.text((170, 224), "Thank You for Watching", font=_font(FONT_BOLD, 46), fill=WHITE)
-        draw.text((170, 286), "IPL Cricket Player Performance Analytics System", font=_font(FONT_SEMI, 25), fill=(167, 243, 208))
-        draw.line((170, 344, WIDTH - 170, 344), fill=(100, 116, 139), width=2)
-        draw.text((170, 372), "Name: Anivaran Dubey", font=_font(FONT_BOLD, 24), fill=WHITE)
-        draw.text((170, 412), "Roll No.: 2500321530027", font=_font(FONT_BOLD, 24), fill=WHITE)
-        draw.text((170, 462), "GitHub: https://github.com/Anivaran2006/hcl_project.git", font=_font(FONT_MONO_B, 19), fill=(254, 243, 199))
-        draw.text((170, 514), "Reproducible locally via:  python -m src.pipeline  |  pytest -v", font=_font(FONT_MONO, 16), fill=(203, 213, 225))
+        _draw_rounded_card(draw, (110, 96, WIDTH - 110, 626), fill=INDIGO, outline=INDIGO, radius=22, width=0)
+        draw.rounded_rectangle((160, 128, 520, 164), radius=14, fill=GOLD)
+        draw.text((176, 135), "HCL TRAINING PROJECT  |  PROJECT NO. 21", font=_font(FONT_BOLD, 15), fill=INK)
+        draw.text((160, 186), "Thank You for Watching", font=_font(FONT_BOLD, 44), fill=WHITE)
+        draw.text((160, 244), "IPL Cricket Player Performance Analytics System", font=_font(FONT_SEMI, 23), fill=(167, 243, 208))
+        draw.line((160, 294, WIDTH - 160, 294), fill=(100, 116, 139), width=2)
+        draw.text((160, 316), "Name: Anivaran Dubey   |   Roll No.: 2500321530027", font=_font(FONT_BOLD, 21), fill=WHITE)
+        draw.text((160, 354), "Programme: B.Tech CSE (AI & ML)", font=_font(FONT_SEMI, 20), fill=(226, 232, 240))
+        draw.text((160, 390), "College: ABES Engineering College, Ghaziabad", font=_font(FONT_SEMI, 20), fill=(226, 232, 240))
+        draw.text((160, 438), "GitHub: https://github.com/Anivaran2006/hcl_project.git", font=_font(FONT_MONO_B, 17), fill=(254, 243, 199))
+        draw.text((160, 474), "Drive Video: https://drive.google.com/file/d/1JFg9BUNl3x-l2KDhJb5DO06L4NjIPfNm/view", font=_font(FONT_MONO, 14.5), fill=(191, 219, 254))
+        draw.text((160, 524), "Reproducible locally via:  python -m src.pipeline  |  pytest -v", font=_font(FONT_MONO, 15.5), fill=(203, 213, 225))
     return img
 
 
