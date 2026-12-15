@@ -14,6 +14,7 @@ from src.metrics import (
     aggregate_bowling_stats,
     compute_batting_innings,
     compute_bowling_innings,
+    compute_season_overview,
 )
 from src.sqlite_parity import build_sqlite_parity_db
 
@@ -70,3 +71,36 @@ def test_sql_python_bowling_parity(processed_dir) -> None:
 
     assert (merged["best_bowling_figures_py"] == merged["best_bowling_figures_sql"]).all()
     assert (merged["economy_rate_py"].fillna(-1) - merged["economy_rate_sql"].fillna(-1)).abs().max() <= 0.011
+
+
+def test_sql_python_season_and_overview_parity(processed_dir) -> None:
+    conn = build_sqlite_parity_db(processed_dir)
+    sql_bat_s = pd.read_sql_query("SELECT * FROM vw_batting_season_stats", conn)
+    sql_bowl_s = pd.read_sql_query("SELECT * FROM vw_bowling_season_stats", conn)
+    sql_ov = pd.read_sql_query("SELECT * FROM vw_season_overview", conn)
+
+    fact_del = pd.read_csv(processed_dir / "fact_deliveries.csv", low_memory=False)
+    fact_mp = pd.read_csv(processed_dir / "fact_match_players.csv")
+    dim_matches = pd.read_csv(processed_dir / "dim_matches.csv")
+
+    py_bat_s = aggregate_batting_stats(
+        compute_batting_innings(fact_del), ("season_year", "player_id", "player_name"), fact_mp, dim_matches
+    )
+    m_bat_s = py_bat_s.merge(sql_bat_s, on=["season_year", "player_id"], suffixes=("_py", "_sql"))
+    assert len(m_bat_s) == len(py_bat_s) == len(sql_bat_s)
+    assert (m_bat_s["runs_py"] == m_bat_s["runs_sql"]).all()
+    assert (m_bat_s["matches_py"] == m_bat_s["matches_sql"]).all()
+
+    py_bowl_s = aggregate_bowling_stats(
+        compute_bowling_innings(fact_del), ("season_year", "player_id", "player_name"), fact_mp, dim_matches
+    )
+    m_bowl_s = py_bowl_s.merge(sql_bowl_s, on=["season_year", "player_id"], suffixes=("_py", "_sql"))
+    assert len(m_bowl_s) == len(py_bowl_s) == len(sql_bowl_s)
+    assert (m_bowl_s["wickets_py"] == m_bowl_s["wickets_sql"]).all()
+    assert (m_bowl_s["maidens_py"] == m_bowl_s["maidens_sql"]).all()
+
+    py_ov = compute_season_overview(fact_del, dim_matches)
+    m_ov = py_ov.merge(sql_ov, on="season_year", suffixes=("_py", "_sql"))
+    assert len(m_ov) == len(py_ov) == len(sql_ov)
+    assert (m_ov["total_runs_py"] == m_ov["total_runs_sql"]).all()
+    assert (m_ov["total_wickets_py"] == m_ov["total_wickets_sql"]).all()

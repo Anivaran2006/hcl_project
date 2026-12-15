@@ -51,6 +51,7 @@ hcl_project/
 │   ├── demo_video_generator.py # 60s HD MP4 demonstration video renderer (Pillow + FFmpeg)
 │   ├── oracle_loader.py      # python-oracledb thin-mode bulk loader
 │   ├── sqlite_parity.py      # Local SQLite parity engine mirroring Oracle SQL views
+│   ├── analytics_cli.py      # Interactive player query, comparison & SQL CLI
 │   └── pipeline.py           # End-to-end reproducible runner
 ├── sql/
 │   ├── 01_schema_ddl.sql     # Oracle 19c/21c/23ai DDL (PK, FK, CHECK, indexes)
@@ -94,7 +95,14 @@ python -m src.pipeline
 # 3. Validate Oracle SQL loader payloads (dry-run)
 python -m src.oracle_loader --dry-run
 
-# 4. Run full automated validation & reconciliation suite
+# 4. Explore players, head-to-head comparisons, seasons, or SQL views interactively
+python -m src.analytics_cli --player "V Kohli"
+python -m src.analytics_cli --compare "V Kohli" "RG Sharma"
+python -m src.analytics_cli --season 2025
+python -m src.analytics_cli --sql-demo
+python -m src.analytics_cli            # Interactive menu
+
+# 5. Run full automated validation & reconciliation suite
 pytest -v
 ```
 

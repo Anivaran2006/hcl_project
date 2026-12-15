@@ -11,6 +11,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.cleaning import ensure_processed_tables
 from src.config import DATA_PROCESSED_DIR
 
 
@@ -191,11 +192,96 @@ FROM bowl_agg ba
 JOIN dim_players p ON ba.player_id = p.player_id
 LEFT JOIN match_counts mc ON ba.player_id = mc.player_id
 LEFT JOIN ranked_bbi bbi ON ba.player_id = bbi.player_id AND bbi.rn = 1;
+
+CREATE VIEW vw_batting_season_stats AS
+WITH season_matches AS (
+    SELECT m.season_year, mp.player_id, COUNT(DISTINCT mp.match_id) AS matches
+    FROM fact_match_players mp
+    JOIN dim_matches m ON mp.match_id = m.match_id
+    GROUP BY m.season_year, mp.player_id
+),
+season_agg AS (
+    SELECT
+        season_year, player_id,
+        COUNT(*) AS innings,
+        SUM(CASE WHEN is_out = 0 THEN 1 ELSE 0 END) AS not_outs,
+        SUM(is_out) AS dismissals,
+        SUM(runs) AS runs,
+        SUM(balls_faced) AS balls_faced,
+        MAX(runs) AS highest_score,
+        SUM(CASE WHEN runs >= 100 THEN 1 ELSE 0 END) AS centuries,
+        SUM(CASE WHEN runs >= 50 AND runs < 100 THEN 1 ELSE 0 END) AS half_centuries,
+        SUM(fours) AS fours,
+        SUM(sixes) AS sixes
+    FROM vw_batting_innings
+    GROUP BY season_year, player_id
+)
+SELECT
+    sa.season_year, p.player_id, p.player_name,
+    COALESCE(sm.matches, sa.innings) AS matches,
+    sa.innings, sa.not_outs, sa.dismissals, sa.runs, sa.balls_faced, sa.highest_score,
+    CASE WHEN sa.dismissals > 0 THEN ROUND(CAST(sa.runs AS REAL) / sa.dismissals, 2) ELSE NULL END AS batting_average,
+    CASE WHEN sa.balls_faced > 0 THEN ROUND(sa.runs * 100.0 / sa.balls_faced, 2) ELSE NULL END AS strike_rate,
+    sa.centuries, sa.half_centuries, sa.fours, sa.sixes,
+    RANK() OVER (PARTITION BY sa.season_year ORDER BY sa.runs DESC) AS season_runs_rank
+FROM season_agg sa
+JOIN dim_players p ON sa.player_id = p.player_id
+LEFT JOIN season_matches sm ON sa.season_year = sm.season_year AND sa.player_id = sm.player_id;
+
+CREATE VIEW vw_bowling_season_stats AS
+WITH season_matches AS (
+    SELECT m.season_year, mp.player_id, COUNT(DISTINCT mp.match_id) AS matches
+    FROM fact_match_players mp
+    JOIN dim_matches m ON mp.match_id = m.match_id
+    GROUP BY m.season_year, mp.player_id
+),
+season_agg AS (
+    SELECT
+        season_year, player_id,
+        COUNT(*) AS innings_bowled,
+        SUM(legal_balls) AS legal_balls,
+        SUM(runs_conceded) AS runs_conceded,
+        SUM(wickets) AS wickets,
+        SUM(maidens) AS maidens,
+        SUM(CASE WHEN wickets = 4 THEN 1 ELSE 0 END) AS four_wicket_hauls,
+        SUM(CASE WHEN wickets >= 5 THEN 1 ELSE 0 END) AS five_wicket_hauls
+    FROM vw_bowling_innings
+    GROUP BY season_year, player_id
+)
+SELECT
+    sa.season_year, p.player_id, p.player_name,
+    COALESCE(sm.matches, sa.innings_bowled) AS matches,
+    sa.innings_bowled, sa.legal_balls, sa.runs_conceded, sa.wickets, sa.maidens,
+    CASE WHEN sa.wickets > 0 THEN ROUND(CAST(sa.runs_conceded AS REAL) / sa.wickets, 2) ELSE NULL END AS bowling_average,
+    CASE WHEN sa.legal_balls > 0 THEN ROUND(sa.runs_conceded / (sa.legal_balls / 6.0), 2) ELSE NULL END AS economy_rate,
+    CASE WHEN sa.wickets > 0 THEN ROUND(CAST(sa.legal_balls AS REAL) / sa.wickets, 2) ELSE NULL END AS bowling_strike_rate,
+    sa.four_wicket_hauls, sa.five_wicket_hauls,
+    RANK() OVER (PARTITION BY sa.season_year ORDER BY sa.wickets DESC) AS season_wickets_rank
+FROM season_agg sa
+JOIN dim_players p ON sa.player_id = p.player_id
+LEFT JOIN season_matches sm ON sa.season_year = sm.season_year AND sa.player_id = sm.player_id;
+
+CREATE VIEW vw_season_overview AS
+SELECT
+    m.season_year,
+    COUNT(DISTINCT m.match_id) AS matches,
+    SUM(d.runs_off_bat + d.extras) AS total_runs,
+    SUM(d.is_legal_ball) AS legal_balls,
+    SUM(d.is_bowler_wicket) AS total_wickets,
+    SUM(d.is_four) AS fours,
+    SUM(d.is_six) AS sixes,
+    ROUND(SUM(d.runs_off_bat + d.extras) / (SUM(d.is_legal_ball) / 6.0), 2) AS run_rate
+FROM dim_matches m
+JOIN fact_deliveries d ON m.match_id = d.match_id
+WHERE d.is_super_over = 0
+GROUP BY m.season_year
+ORDER BY m.season_year;
 """
 
 
 def build_sqlite_parity_db(processed_dir: Path = DATA_PROCESSED_DIR) -> sqlite3.Connection:
     """Create an in-memory SQLite database populated from processed tables with Oracle-equivalent views."""
+    ensure_processed_tables(processed_dir)
     conn = sqlite3.connect(":memory:")
 
     pd.read_csv(processed_dir / "dim_teams.csv").to_sql("dim_teams", conn, index=False, if_exists="replace")

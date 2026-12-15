@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import argparse
+
 from src.cleaning import clean_and_build_star_schema, save_processed_tables
 from src.config import MODELS_DIR, REPORTS_DIR, VISUALIZATIONS_DIR
 from src.features import (
@@ -32,7 +34,7 @@ from src.screenshots import generate_all_screenshots
 from src.visualizations import generate_all_visualizations
 
 
-def run_full_pipeline() -> dict:
+def run_full_pipeline(with_live_tests: bool = False, with_video: bool = False) -> dict:
     """Execute ingestion, cleaning, metrics, ML models, Power BI CSV export, charts, and PDF report."""
     raw = load_raw_ipl_data()
     tables = clean_and_build_star_schema(raw)
@@ -71,7 +73,7 @@ def run_full_pipeline() -> dict:
         forecast_res=forecast_res,
         out_dir=VISUALIZATIONS_DIR,
     )
-    generate_all_screenshots(run_live_tests=False)
+    generate_all_screenshots(run_live_tests=with_live_tests)
     pdf_path = generate_pdf_report(
         quality=tables.quality_report,
         season_overview=season_overview,
@@ -82,14 +84,25 @@ def run_full_pipeline() -> dict:
         out_path=REPORTS_DIR / "IPL_Player_Performance_Report.pdf",
     )
 
+    video_path = None
+    if with_video:
+        from src.demo_video_generator import generate_demo_video
+
+        video_path = str(generate_demo_video())
+
     return {
         "quality_report": tables.quality_report,
         "pbi_files": len(pbi_files),
         "charts": len(charts),
         "pdf_path": str(pdf_path),
+        "video_path": video_path,
     }
 
 
 if __name__ == "__main__":
-    summary = run_full_pipeline()
+    parser = argparse.ArgumentParser(description="Run full IPL Player Performance Analytics pipeline.")
+    parser.add_argument("--with-live-tests", action="store_true", help="Also run pytest to refresh terminal verification screenshot.")
+    parser.add_argument("--with-video", action="store_true", help="Also re-render the 60s MP4 demo video.")
+    args = parser.parse_args()
+    summary = run_full_pipeline(with_live_tests=args.with_live_tests, with_video=args.with_video)
     print("Pipeline complete:", summary)

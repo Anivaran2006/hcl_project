@@ -423,3 +423,22 @@ def save_processed_tables(tables: CleanIPLTables, output_dir: Path = DATA_PROCES
 
     with open(output_dir / "data_quality_summary.json", "w", encoding="utf-8") as handle:
         json.dump(asdict(tables.quality_report), handle, indent=2)
+
+
+def ensure_processed_tables(output_dir: Path = DATA_PROCESSED_DIR) -> Path:
+    """Build processed star-schema tables automatically if fact_deliveries.csv is absent."""
+    required = [
+        "dim_players.csv",
+        "dim_teams.csv",
+        "dim_venues.csv",
+        "dim_matches.csv",
+        "fact_match_players.csv",
+        "fact_deliveries.csv",
+    ]
+    if not all((output_dir / name).exists() for name in required):
+        from src.ingestion import load_raw_ipl_data
+
+        raw = load_raw_ipl_data()
+        tables = clean_and_build_star_schema(raw)
+        save_processed_tables(tables, output_dir=output_dir)
+    return output_dir

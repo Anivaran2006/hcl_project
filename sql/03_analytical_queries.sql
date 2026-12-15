@@ -91,9 +91,9 @@ ORDER BY o.season_year;
 -- Q4. Franchise Win-Loss Record & Scoring Efficiency Across IPL History
 -- -----------------------------------------------------------------------------
 WITH team_matches AS (
-    SELECT team_1_id AS team_id, match_id, winner_id, outcome FROM dim_matches
+    SELECT team_1_id AS team_id, match_id, winner_id, eliminator_team, outcome FROM dim_matches
     UNION ALL
-    SELECT team_2_id AS team_id, match_id, winner_id, outcome FROM dim_matches
+    SELECT team_2_id AS team_id, match_id, winner_id, eliminator_team, outcome FROM dim_matches
 ),
 team_batting AS (
     SELECT
@@ -109,9 +109,9 @@ SELECT
     t.team_short,
     t.team_name,
     COUNT(tm.match_id) AS matches_played,
-    SUM(CASE WHEN tm.winner_id = t.team_id THEN 1 ELSE 0 END) AS wins,
+    SUM(CASE WHEN tm.winner_id = t.team_id OR tm.eliminator_team = t.team_name THEN 1 ELSE 0 END) AS wins,
     ROUND(
-        SUM(CASE WHEN tm.winner_id = t.team_id THEN 1 ELSE 0 END) * 100.0
+        SUM(CASE WHEN tm.winner_id = t.team_id OR tm.eliminator_team = t.team_name THEN 1 ELSE 0 END) * 100.0
         / NULLIF(SUM(CASE WHEN tm.outcome <> 'no result' THEN 1 ELSE 0 END), 0),
         2
     ) AS win_pct,

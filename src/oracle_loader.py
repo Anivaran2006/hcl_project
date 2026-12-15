@@ -9,6 +9,7 @@ from pathlib import Path
 import oracledb
 import pandas as pd
 
+from src.cleaning import ensure_processed_tables
 from src.config import DATA_PROCESSED_DIR
 
 
@@ -31,6 +32,7 @@ def _clean_row_values(df: pd.DataFrame, cols: list[str]) -> list[tuple]:
 
 def prepare_table_payloads(processed_dir: Path = DATA_PROCESSED_DIR) -> dict[str, tuple[list[str], list[tuple]]]:
     """Prepare column lists and bind-safe row tuples for all 6 Oracle tables."""
+    ensure_processed_tables(processed_dir)
     payloads: dict[str, tuple[list[str], list[tuple]]] = {}
 
     teams = pd.read_csv(processed_dir / "dim_teams.csv")
