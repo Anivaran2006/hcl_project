@@ -1,6 +1,11 @@
 # IPL Cricket Player Performance Analytics System
 
-**Project No. 21 — End-to-End Sports Analytics, Oracle SQL, Machine Learning & Power BI**
+**HCL Training Project — Project No. 21 | End-to-End Sports Analytics, Oracle SQL, Machine Learning & Power BI**
+
+- **Name:** Anivaran Dubey
+- **Roll No.:** `2500321530027`
+- **Project:** HCL Training Project (Project No. 21 – IPL Cricket Player Performance Dashboard)
+- **GitHub Repository:** [https://github.com/Anivaran2006/hcl_project.git](https://github.com/Anivaran2006/hcl_project.git)
 
 An industry-grade data engineering, statistical analytics, machine learning, Oracle SQL, and Business Intelligence platform analyzing **19 IPL seasons (`2008–2026`)**, **`1,243` ball-by-ball matches**, **`295,732` deliveries**, and **`809` canonical players** sourced from the official [Cricsheet](https://cricsheet.org/) IPL archive.
 
@@ -39,6 +44,7 @@ hcl_project/
 │   ├── visualizations.py     # 12 publication-grade Matplotlib/Seaborn analytical charts
 │   ├── powerbi_export.py     # Star-schema CSV exporter for Power BI
 │   ├── report_generator.py   # ReportLab executive PDF compiler
+│   ├── demo_video_generator.py # 60s HD MP4 demonstration video renderer (Pillow + FFmpeg)
 │   ├── oracle_loader.py      # python-oracledb thin-mode bulk loader
 │   ├── sqlite_parity.py      # Local SQLite parity engine mirroring Oracle SQL views
 │   └── pipeline.py           # End-to-end reproducible runner
@@ -57,6 +63,7 @@ hcl_project/
 ├── visualizations/           # 12 high-DPI PNG charts
 ├── reports/
 │   ├── IPL_Player_Performance_Report.pdf  # Compiled 7-page executive PDF report
+│   ├── IPL_Project_Demo_60s.mp4           # 60-second HD demonstration video (1280x720@30fps)
 │   ├── PROBLEM_STATEMENT_AND_SCOPE.md
 │   ├── DATA_DICTIONARY.md
 │   ├── ER_DIAGRAM.md

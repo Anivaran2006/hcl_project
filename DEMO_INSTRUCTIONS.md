@@ -1,5 +1,8 @@
 # Project Demonstration & Technical Interview Guide
 
+**HCL Training Project — Project No. 21: IPL Cricket Player Performance Analytics System**  
+**Name:** Anivaran Dubey | **Roll No.:** `2500321530027` | **Repository:** [https://github.com/Anivaran2006/hcl_project.git](https://github.com/Anivaran2006/hcl_project.git)
+
 ## 1. Environment Setup (Fresh Clone)
 ```powershell
 git clone https://github.com/Anivaran2006/hcl_project.git
@@ -20,6 +23,7 @@ Highlight generated outputs:
 - Saved scikit-learn clustering models & metrics: `models/batting_clustering_pipeline.joblib`, `models/bowling_clustering_pipeline.joblib`, `models/ml_evaluation_summary.json`
 - Visual analytics suite (12 high-DPI charts): `visualizations/`
 - Compiled executive report: [`reports/IPL_Player_Performance_Report.pdf`](reports/IPL_Player_Performance_Report.pdf)
+- 60-second HD demonstration video (regenerate via `python -m src.demo_video_generator`): [`reports/IPL_Project_Demo_60s.mp4`](reports/IPL_Project_Demo_60s.mp4)
 
 ## 3. Automated Validation & SQL Reconciliation Demo (30 seconds)
 ```powershell

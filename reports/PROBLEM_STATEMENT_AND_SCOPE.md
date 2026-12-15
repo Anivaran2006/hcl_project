@@ -1,6 +1,10 @@
 # Project Problem Statement, Objectives & Scope
 
-**Project No. 21 — IPL Cricket Player Performance Analytics Dashboard**
+**HCL Training Project — Project No. 21: IPL Cricket Player Performance Analytics Dashboard**
+
+- **Name:** Anivaran Dubey
+- **Roll No.:** `2500321530027`
+- **GitHub Repository:** [https://github.com/Anivaran2006/hcl_project.git](https://github.com/Anivaran2006/hcl_project.git)
 
 ## 1. Problem Statement
 Franchise analysts, coaches, selectors, and cricket enthusiasts evaluate Indian Premier League (IPL) player performance across 19 seasons (`2008–2026`, `1,243` matches, `295,732` deliveries). Raw ball-by-ball archives contain structural challenges that distort naive leaderboards:

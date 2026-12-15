@@ -35,7 +35,10 @@ def generate_pdf_report(
         "ReportTitle", parent=styles["Title"], fontSize=22, textColor=colors.HexColor("#0E5A3E"), spaceAfter=6
     )
     subtitle_style = ParagraphStyle(
-        "ReportSub", parent=styles["Normal"], fontSize=11, textColor=colors.HexColor("#486581"), spaceAfter=14
+        "ReportSub", parent=styles["Normal"], fontSize=10.5, textColor=colors.HexColor("#486581"), spaceAfter=4
+    )
+    meta_style = ParagraphStyle(
+        "ReportMeta", parent=styles["Normal"], fontSize=9.5, leading=13, textColor=colors.HexColor("#1E293B"), spaceAfter=12
     )
     h2_style = ParagraphStyle(
         "SectionH2", parent=styles["Heading2"], fontSize=13, textColor=colors.HexColor("#1B365D"), spaceBefore=12, spaceAfter=6
@@ -48,7 +51,16 @@ def generate_pdf_report(
     story = []
 
     story.append(Paragraph("IPL CRICKET PLAYER PERFORMANCE ANALYTICS REPORT", title_style))
-    story.append(Paragraph("Project No. 21 | End-to-End Ball-by-Ball Sports Analytics, SQL Parity & ML Segmentation (2008-2026)", subtitle_style))
+    story.append(Paragraph("HCL Training Project | Project No. 21: End-to-End Sports Analytics, SQL Parity & ML Segmentation (2008-2026)", subtitle_style))
+    story.append(
+        Paragraph(
+            "<b>Name:</b> Anivaran Dubey &nbsp;|&nbsp; <b>Roll No:</b> 2500321530027 &nbsp;|&nbsp; "
+            "<b>Program:</b> HCL Training Project<br/>"
+            "<b>GitHub Repository:</b> <a href='https://github.com/Anivaran2006/hcl_project.git' color='#0E5A3E'>"
+            "https://github.com/Anivaran2006/hcl_project.git</a>",
+            meta_style,
+        )
+    )
 
     total_runs = int(season_overview["total_runs"].sum())
     total_wkts = int(season_overview["total_wickets"].sum())
